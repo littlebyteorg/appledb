@@ -110,7 +110,7 @@ device_map = {
 
 os_audience_map = {
     'AirPods': ['0c88076f-c292-4dad-95e7-304db9d29d34', '02d8e57e-dd1c-4090-aa50-b4ed2aef0062'],
-    'AirPods beta': ['174c5baa-4dbf-4bae-9b71-55637b17dad2', '8d1900d3-8b34-4707-893e-a6151c04ee05'],
+    'AirPods beta': ['174c5baa-4dbf-4bae-9b71-55637b17dad2', '8d1900d3-8b34-4707-893e-a6151c04ee05', '34cae0d5-b7a1-4329-b6d3-499ca9bb76b3', '08ac4119-1b4b-4859-a048-500d84351fed'],
     'AirTags': ['0c88076f-c292-4dad-95e7-304db9d29d34'],
     'Studio Display': ['02d8e57e-dd1c-4090-aa50-b4ed2aef0062']
 }
