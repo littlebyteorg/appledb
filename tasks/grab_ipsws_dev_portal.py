@@ -54,25 +54,27 @@ out = []
 HEADING_PATTERN = re.compile(r"(?P<os_str>^\w+OS|\w+\sSoftware) (?P<version>\d+(\.\d+(\.\d+)?)?)(?P<additional> .+)?")
 
 skip_builds = [
-    '16H88', # iOS 12.5.8
-    '19H422', # iOS/iPadOS 15.8.8
-    '20H392', # iOS/iPadOS 16.7.16
-    '21H461', # iPadOS 17.7.11
-    "22H390", # iOS/iPadOS 18.7.12
-    "23G90", # iOS/iPadOS 26.6.2
-    "23H131", # iOS/iPadOS 26.7.3
-    "23L773", # tvOS 26.6
-    "23O780", # visionOS 26.6.1
-    "23U67", # watchOS 26.6
-    "24B156", # iOS/iPadOS 27.2.1
+    # old builds still listed
+    "23G90",    # iOS/iPadOS 26.6.2
+    "23L773",   # tvOS 26.6
+    "23O780",   # visionOS 26.6.1
+    "23U67",    # watchOS 26.6
+    "25G83",    # macOS 26.6.2
+    # current releases
+    '16H88',    # iOS/"iPadOS" 12.5.8
+    '19H422',   # iOS/iPadOS 15.8.8
+    '20H392',   # iOS/iPadOS 16.7.16
+    '21H461',   # iPadOS 17.7.11
+    "22H390",   # iOS/iPadOS 18.7.12
+    "23H131",   # iPadOS 26.7.3
+    "24B156",   # iOS/iPadOS 27.2.1
     "24B91034", # iOS 27.2.1 (Duo)
-    "24K157", # tvOS 27.2.1
-    "24N124", # visionOS 27.2.1
-    "24S132", # watchOS 27.2.1
-    "24V553", # HomeView 27.2.1
-    "25G83", # macOS 26.6.2
-    "26B131", # macOS 27.2.1
-    # BETAS
+    "24K157",   # tvOS 27.2.1
+    "24N124",   # visionOS 27.2.1
+    "24S132",   # watchOS 27.2.1
+    "24V553",   # HomeView 27.2.1
+    "26B131",   # macOS 27.2.1
+    # betas
     "24C5049f", # iOS 27.3
     "24K5298d", # tvOS 27.3
     "24N5298d", # visionOS 27.3
@@ -85,9 +87,6 @@ for group in element.xpath(".//h3/.."):
     match = HEADING_PATTERN.match(name)
     if not match:
         if name.startswith("Device Support"):
-            # Bruh
-            continue
-        if name.startswith("Accessory Notifications"):
             # Bruh
             continue
         assert match, f"Name does not match pattern: {name}"

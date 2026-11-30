@@ -25,30 +25,33 @@ urls = {
 }
 
 skip_builds = [
-    "9B206",
-    "10A444",
-    "10B329",
-    "10B500",
-    "11D257",
-    "11D258",
-    "12H321",
-    "12H1006",
-    "13G36",
-    "13G37",
-    "14G60",
-    "14G61",
-    "15U70",
-    "16H88",
-    "16U711",
-    "17M61",
-    "17U224",
-    "19H422",
-    "20H392",
-    "21H461",
-    "22H390",
-    "23H131",
-    "24B156",
-    "99Z999"
+    # iOS
+    "9B206",    # 5.1.1
+    "10A444",   # OTA fixer for iPhone 5
+    "10B329",   # 6.1.3
+    "10B500",   # 6.1.6
+    "11D257",   # 7.1.2
+    "12H321",   # 8.4.1
+    "13G36",    # 9.3.5
+    "13G37",    # 9.3.6
+    "14G60",    # 10.3.3
+    "14G61",    # 10.3.4
+    "16H88",    # 12.5.8
+    "19H422",   # 15.8.8
+    "20H392",   # 16.7.16
+    "21H461",   # 17.7.11
+    "22H390",   # 18.7.12
+    "23H131",   # 26.7.3
+    "24B156",   # 27.2.1
+    "99Z999",   # OTA fixer for pre-iOS 10
+    # Apple TV Software/tvOS
+    "11D258",   # 6.2.1
+    "12H1006",  # 7.9
+    "17M61",    # 13.4.8
+    # watchOS
+    "15U70",    # 4.3.2
+    "16U711",   # 5.3.10
+    "17U224",   # 6.3.1
 ]
 
 ota_links=set()
@@ -124,7 +127,7 @@ for (os_str, url) in urls.items():
         ota_links.add(link)
 
 builds = set()
-for key in ota_list.keys():
+for key in ota_list: #pylint:disable=consider-using-dict-items
     sources = []
     builds.add(ota_list[key]['build'])
     for source in ota_list[key]['sources'].values():
