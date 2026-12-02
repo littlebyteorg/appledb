@@ -72,7 +72,7 @@ skip_builds = [
     "24K157",   # tvOS 27.2.1
     "24N124",   # visionOS 27.2.1
     "24S132",   # watchOS 27.2.1
-    "24V553",   # HomeView 27.2.1
+    "24V560",   # HomeView 27.2.2
     "26B131",   # macOS 27.2.1
     # betas
     "24C5058a", # iOS 27.3
