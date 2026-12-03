@@ -45,7 +45,7 @@ JSON import sample:
 
 
 def import_ipsw(
-    ipsw_url, os_str=None, build=None, recommended_version=None, final_version=None, released=None, beta=None, rc=None, ipd=None, use_network=True
+    ipsw_url, os_str=None, build=None, recommended_version=None, final_version=None, released=None, beta=None, rc=None, ipd=None, hashes=None, use_network=True
 ):
     local_path = LOCAL_IPSW_PATH / Path(Path(ipsw_url).name)
     local_available = USE_LOCAL_IF_FOUND and local_path.exists()
@@ -196,6 +196,8 @@ def import_ipsw(
     if not found_source:
         print("\tAdding new source")
         source = {"deviceMap": supported_devices, "type": "ipsw", "links": [{"url": ipsw_url, "active": True}]}
+        if hashes:
+            source['hashes'] = hashes
 
         db_data["sources"].append(source)
         is_new_import = True
@@ -245,7 +247,7 @@ if __name__ == "__main__":
                     )
                 else:
                     for link in version["links"]:
-                        (processed_file, fresh_import) = import_ipsw(link["url"], final_version=version["version"], released=version.get("released"), ipd=version.get('ipd'), use_network=False)
+                        (processed_file, fresh_import) = import_ipsw(link["url"], final_version=version["version"], released=version.get("released"), ipd=version.get('ipd'), hashes=link.get('hashes'), use_network=False)
                         if fresh_import:
                             files_processed.add(processed_file)
 

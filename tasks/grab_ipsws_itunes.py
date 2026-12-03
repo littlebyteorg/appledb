@@ -118,9 +118,12 @@ for url in urls:
                 if not ipsw_list[f"{os_str}-{variant['BuildVersion']}"]["links"].get(unquote(variant["FirmwareURL"])):
                     ipsw_list[f"{os_str}-{variant['BuildVersion']}"]["links"][unquote(variant["FirmwareURL"])] = {
                         "device": set(),
-                        "url": unquote(variant["FirmwareURL"])
+                        "url": unquote(variant["FirmwareURL"]),
+                        "hashes": {}
                     }
                 ipsw_list[f"{os_str}-{variant['BuildVersion']}"]["links"][unquote(variant["FirmwareURL"])]["device"].add(device)
+                if variant.get("FirmwareSHA1"):
+                    ipsw_list[f"{os_str}-{variant['BuildVersion']}"]["links"][unquote(variant["FirmwareURL"])]["hashes"]["sha1"] = variant["FirmwareSHA1"]
                 if variant.get("DocumentationURL"):
                     ipsw_list[f"{os_str}-{variant['BuildVersion']}"].setdefault('ipd', {})
                     doc_filename = variant['DocumentationURL'].split('/')[-1]
