@@ -52,6 +52,7 @@
         },
         "internal":       {"type": "boolean"},
         "group":          {"type": "boolean"},
+        "announced":      {"$ref": "#/definitions/partial-date"},
         "released": {
             "anyOf": [
                 {"$ref": "#/definitions/partial-date"},
@@ -62,6 +63,12 @@
             "anyOf": [
                 {"$ref": "#/definitions/partial-date"},
                 {"type": "array", "items": {"$ref": "#/definitions/partial-date"}}
+            ]
+        },
+        "newsroomLink": {
+            "anyOf": [
+                {"type": "string", "format": "uri"},
+                {"$ref": "#/definitions/sourceLink"}
             ]
         },
         "info":           {"type": "array", "items": {"type": "object"}},
