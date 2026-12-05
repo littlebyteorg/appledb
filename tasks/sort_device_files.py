@@ -23,8 +23,10 @@ key_order = [
     "model",
     "internal",
     "group",
+    "announced",
     "released", # conditional array
     "discontinued", # conditional array
+    "newsroomLink",
     "colors",
     "info",
     "windowsStoreId",
