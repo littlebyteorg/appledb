@@ -4,6 +4,10 @@ const path = require("path");
 const hash = require("object-hash");
 const zlib = require("zlib");
 const lzma = require("node-liblzma");
+const { loadAppCatalog } = require("./tasks/schema_validator");
+
+// Validate app records before creating any output.
+const appCatalog = loadAppCatalog();
 
 function getAllFiles(dirPath, arrayOfFiles) {
   files = fs.readdirSync(dirPath);
@@ -330,6 +334,30 @@ writeJson("group", deviceGroupFiles, "name");
 writeJson("device", deviceFiles, "key");
 writeJson("bypass", bypassApps, "bundleId");
 
+// App IDs come from filenames; version keys are scoped to their app.
+function writeAppIndex(directory, data) {
+  mkdir(directory);
+  write(path.join(directory, "index.json"), JSON.stringify(Object.keys(data)));
+  write(path.join(directory, "main.json"), JSON.stringify(data));
+  writeCompressed(path.join(directory, "main.json"), JSON.stringify(data));
+}
+writeAppIndex(path.join(p, "app"), appCatalog.apps);
+writeAppIndex(path.join(p, "app-release"), appCatalog.versions);
+for (const [id, app] of Object.entries(appCatalog.apps)) {
+  write(path.join(p, "app", `${id}.json`), JSON.stringify(app));
+  const directory = path.join(p, "app-release", id);
+  mkdir(directory);
+  const versions = appCatalog.versions[id];
+  write(path.join(directory, "index.json"), JSON.stringify(versions.map(v => v.key)));
+  write(path.join(directory, "main.json"), JSON.stringify(versions));
+  writeCompressed(path.join(directory, "main.json"), JSON.stringify(versions));
+  for (const version of versions) {
+    write(path.join(directory, `${version.key}.json`), JSON.stringify(version));
+  }
+}
+main.app = appCatalog.apps;
+main["app-release"] = appCatalog.versions;
+
 write(path.join(p, "main.json"), JSON.stringify(main));
 writeCompressed(path.join(p, "main.json"), JSON.stringify(main));
 write(path.join(p, "hash"), hash(main));
@@ -365,6 +393,9 @@ osFiles.map(function (fw) {
 let homePage = require("./appledb-web/homePage.json");
 homePage.softwareCount = osFiles.length;
 homePage.deviceCount = deviceFiles.length;
+homePage.appCount = Object.keys(appCatalog.apps).length;
+homePage.appVersionCount = Object.values(appCatalog.versions).reduce((n, versions) => n + versions.length, 0);
+homePage.appReleaseCount = Object.values(appCatalog.versions).flat().reduce((n, version) => n + version.releases.length, 0);
 
 let latestVersionArr = homePage['osVersionArray']
 
