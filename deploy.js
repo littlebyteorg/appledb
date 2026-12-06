@@ -4,10 +4,6 @@ const path = require("path");
 const hash = require("object-hash");
 const zlib = require("zlib");
 const lzma = require("node-liblzma");
-const { loadAppCatalog } = require("./tasks/schema_validator");
-
-// Validate app records before creating any output.
-const appCatalog = loadAppCatalog();
 
 function getAllFiles(dirPath, arrayOfFiles) {
   files = fs.readdirSync(dirPath);
@@ -87,6 +83,28 @@ var osFiles = requireAll("osFiles", ".json"),
   deviceFiles = requireAll("deviceFiles", ".json"),
   bypassTweaks = requireAll("bypassTweaks", ".json"),
   bypassApps = requireAll("bypassApps", ".json");
+
+// App records are checked by tasks/schema_validator.js, like other source data.
+const appCatalog = { apps: Object.create(null), versions: Object.create(null) };
+if (fs.existsSync("appFiles")) {
+  for (const file of getAllFiles("appFiles").filter(file => file.endsWith(".json")).sort()) {
+    const id = path.basename(file, ".json");
+    appCatalog.apps[id] = JSON.parse(fs.readFileSync(file, "utf8"));
+    appCatalog.versions[id] = [];
+  }
+}
+if (fs.existsSync("appReleaseFiles")) {
+  for (const file of getAllFiles("appReleaseFiles").filter(file => file.endsWith(".json")).sort()) {
+    const id = path.basename(path.dirname(file));
+    const version = JSON.parse(fs.readFileSync(file, "utf8"));
+    appCatalog.versions[id].push({
+      app: version.app,
+      key: version.version.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, ""),
+      version: version.version,
+      releases: version.releases.map(release => ({ ...release, beta: release.beta ?? false })),
+    });
+  }
+}
 
 deviceFiles = deviceFiles.map(function (dev) {
   for (const p of ["model", "board", "identifier"]) {
