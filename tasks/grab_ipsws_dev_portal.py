@@ -75,11 +75,11 @@ skip_builds = [
     "24V560",   # HomeView 27.2.2
     "26B131",   # macOS 27.2.1
     # betas
-    "24C5058a", # iOS 27.3
-    "24K5307a", # tvOS 27.3
-    "24N5307a", # visionOS 27.3
-    "24S5304a", # watchOS 27.3
-    "26C5056a", # macOS 27.3
+    "24C65",    # iOS 27.3
+    "24K311",   # tvOS 27.3
+    "24N310",   # visionOS 27.3
+    "24S309",   # watchOS 27.3
+    "26C60",    # macOS 27.3
 ]
 
 for group in element.xpath(".//h3/.."):
