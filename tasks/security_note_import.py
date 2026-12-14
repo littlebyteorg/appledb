@@ -11,6 +11,8 @@ import requests
 
 from sort_os_files import sort_os_file
 
+session = requests.session()
+
 supported_product_list = [
     'HomeView Software',
     'iOS',
@@ -60,7 +62,7 @@ args = parser.parse_args()
 if bool(args.version) != bool(args.product):
     parser.error("product and version must either both be provided or both be absent")
 
-result = requests.get(f"https://support.apple.com/en-us/100100?cachebust{random.randint(100, 1000)}", timeout=30)
+result = session.get(f"https://support.apple.com/en-us/100100?cachebust{random.randint(100, 1000)}", timeout=30)
 result.raise_for_status()
 element = lxml.html.fromstring(result.text)
 
