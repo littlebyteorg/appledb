@@ -66,14 +66,13 @@ skip_builds = [
     '20H392',   # iOS/iPadOS 16.7.16
     '21H461',   # iPadOS 17.7.11
     "22H390",   # iOS/iPadOS 18.7.12
-    "23H131",   # iPadOS 26.7.3
-    "24B156",   # iOS/iPadOS 27.2.1
-    "24B91034", # iOS 27.2.1 (Duo)
-    "24K157",   # tvOS 27.2.1
-    "24N124",   # visionOS 27.2.1
-    "24S132",   # watchOS 27.2.1
+    "23H226",   # iPadOS 26.7.4
+    "24B156",   # iOS/iPadOS 27.3
+    "24K312",   # tvOS 27.3
+    "24N311",   # visionOS 27.3
+    "24S310",   # watchOS 27.3
     "24V669",   # HomeView 27.3
-    "26B131",   # macOS 27.2.1
+    "26C62",    # macOS 27.3
     # betas
     "24C65",    # iOS 27.3
     "24K311",   # tvOS 27.3
