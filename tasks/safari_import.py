@@ -57,7 +57,7 @@ for mac_version in mac_versions:
     plist = plistlib.loads(raw_sucatalog.content).get('Products', {})
     catalog_safari = None
     for product in plist.values():
-        if f"Safari{args.version}" not in product.get("ServerMetadataURL", ""):
+        if f"Safari{args.version}" not in product.get("ServerMetadataURL", "") or mac_codenames[str(mac_version)] not in product.get("ServerMetadataURL", ""):
             continue
         if product['PostDate'].date() != date.today() and not args.all:
             continue

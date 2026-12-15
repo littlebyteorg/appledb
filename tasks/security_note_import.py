@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import argparse
 import random
+import string
 
 import dateutil.parser
 import lxml.html
@@ -62,7 +63,7 @@ args = parser.parse_args()
 if bool(args.version) != bool(args.product):
     parser.error("product and version must either both be provided or both be absent")
 
-result = session.get(f"https://support.apple.com/en-us/100100?cachebust{random.randint(100, 1000)}", timeout=30)
+result = session.get(f"https://support.apple.com/en-us/100100?{random.choices(string.ascii_letters, k=5)}cbust{random.randint(100, 1000)}", timeout=30)
 result.raise_for_status()
 element = lxml.html.fromstring(result.text)
 
