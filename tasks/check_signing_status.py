@@ -387,6 +387,12 @@ def check_signing_status(fw, os_name):
                 file_path = "out/BuildManifest.plist"
                 if manifest_response.status_code == 200:
                     Path(file_path).write_bytes(manifest_response.content)
+                    try:
+                        Path("out/BuildManifest-copy.plist").write_text(plistlib.dumps(plistlib.loads(Path(file_path).read_bytes(), fmt=plistlib.PlistFormat.FMT_BINARY)).decode("utf-8"), encoding='utf-8')
+                        Path(file_path).unlink()
+                        file_path = "out/BuildManifest-copy.plist"
+                    except plistlib.InvalidFileException:
+                        pass
                 else:
                     if link.get('decryptionKey'):
                         handle_ota_file(link['url'], link['decryptionKey'], 'aastuff_standalone', True)
