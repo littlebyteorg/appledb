@@ -125,7 +125,7 @@ def call_pallas(audience, asset_name, model, is_beta):
     files = set()
     request = {
         "ClientVersion": 2,
-        "CertIssuanceDay": "2025-12-08",
+        "CertIssuanceDay": "2026-11-04",
         "AssetType": asset_name,
         "AssetAudience": audience
     }

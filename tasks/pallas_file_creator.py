@@ -104,7 +104,7 @@ for os in choices:
     audiences = flatten_audiences(raw_audiences.get(audience_key, {}))
     pallas_request = {
         "ClientVersion": 2,
-        "CertIssuanceDay": "2025-12-08",
+        "CertIssuanceDay": "2026-11-04",
         "BuildVersion": "0"
     }
     if os == 'macOS':
