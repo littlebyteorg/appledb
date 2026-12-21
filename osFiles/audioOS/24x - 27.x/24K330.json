@@ -14,12 +14,46 @@
         "align": "left"
     },
     "deviceMap": [
+        "AudioAccessory1,1",
         "AudioAccessory5,1",
         "AudioAccessory5,1-CHN",
         "AudioAccessory11,1"
     ],
     "signed": true,
     "sources": [
+        {
+            "type": "ota",
+            "deviceMap": [
+                "AudioAccessory1,1"
+            ],
+            "links": [
+                {
+                    "url": "https://updates.cdn-apple.com/2026FallFCS/4f7477a3-84e2-4209-a4b9-d48368eb584b/com_apple_MobileAsset_SoftwareUpdate/2622462f2f27a000dc31206e0a7e9ac6c920bff1.zip",
+                    "active": true
+                }
+            ],
+            "hashes": {
+                "sha2-256": "20dd14e629c96001506051d32baa89d54cd73ae092983552858ab67f3e728f64"
+            },
+            "size": 2938205913
+        },
+        {
+            "type": "ota",
+            "prerequisiteBuild": "24K312",
+            "deviceMap": [
+                "AudioAccessory1,1"
+            ],
+            "links": [
+                {
+                    "url": "https://updates.cdn-apple.com/2026FallFCS/d419858b-b8bc-4296-9929-1c75920408a6/com_apple_MobileAsset_SoftwareUpdate/6933b1663d0fad6f3743c5362385ea1fda006b8f.zip",
+                    "active": true
+                }
+            ],
+            "hashes": {
+                "sha2-256": "3d5fbf4a2169c602268b35d6849f7f459fb6b53076bb5c675456a07589a5d22b"
+            },
+            "size": 146304114
+        },
         {
             "type": "ipsw",
             "deviceMap": [
@@ -37,6 +71,41 @@
                 "sha2-256": "a73cc8b4ac4057d68f07a2d6fdea5593e9969a4829c0cc220d4db326364e97e9"
             },
             "size": 4306855581
+        },
+        {
+            "type": "ota",
+            "deviceMap": [
+                "AudioAccessory5,1",
+                "AudioAccessory5,1-CHN"
+            ],
+            "links": [
+                {
+                    "url": "https://updates.cdn-apple.com/2026FallFCS/ac12f185-dbb9-4ed6-baac-9636118170a7/com_apple_MobileAsset_SoftwareUpdate/cba3d6dc17af5affed24830aa837190660691518.zip",
+                    "active": true
+                }
+            ],
+            "hashes": {
+                "sha2-256": "bb26d0f9bf0859f9e69df0f27e365f9e5cb633f418078c439c64823555df8d81"
+            },
+            "size": 2991367440
+        },
+        {
+            "type": "ota",
+            "prerequisiteBuild": "24K312",
+            "deviceMap": [
+                "AudioAccessory5,1",
+                "AudioAccessory5,1-CHN"
+            ],
+            "links": [
+                {
+                    "url": "https://updates.cdn-apple.com/2026FallFCS/858bd4af-cd98-4016-998e-8f20c48279a4/com_apple_MobileAsset_SoftwareUpdate/3c36c36b27786083eb1a3c148ff6581c1c2abd1a.zip",
+                    "active": true
+                }
+            ],
+            "hashes": {
+                "sha2-256": "d043f90a9952db4557d3544ebde1e5f708e8e295e3ca531b0842d544b75ecaf8"
+            },
+            "size": 142261433
         },
         {
             "type": "ipsw",
