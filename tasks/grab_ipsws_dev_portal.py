@@ -60,25 +60,20 @@ skip_builds = [
     "23O780",   # visionOS 26.6.1
     "23U67",    # watchOS 26.6
     "25G83",    # macOS 26.6.2
+    "24B91034", # iOS/iPadOS 27.2.1
     # current releases
     '16H88',    # iOS/"iPadOS" 12.5.8
     '19H422',   # iOS/iPadOS 15.8.8
     '20H392',   # iOS/iPadOS 16.7.16
-    '21H461',   # iPadOS 17.7.11
-    "22H390",   # iOS/iPadOS 18.7.12
-    "23H226",   # iPadOS 26.7.4
-    "24B156",   # iOS/iPadOS 27.2.1
-    "24B91034", # iOS/iPadOS 27.2.1
-    "24K157",   # tvOS 27.2.1
-    "24N124",   # visionOS 27.2.1
-    "24S132",   # watchOS 27.2.1
-    "26B131",   # macOS 27.2.1
-    "24C69",    # iOS/iPadOS 27.3
-    "24K312",   # tvOS 27.3
-    "24N311",   # visionOS 27.3
-    "24S310",   # watchOS 27.3
-    "24V669",   # HomeView 27.3
-    "26C62",    # macOS 27.3
+    '21H472',   # iPadOS 17.7.12
+    "22H401",   # iOS/iPadOS 18.7.13
+    "23H250",   # iPadOS 26.7.5
+    "24C101",   # iOS/iPadOS 27.3.1
+    "24K330",   # tvOS 27.3.1
+    "24N340",   # visionOS 27.3.1
+    "24S320",   # watchOS 27.3.1
+    "24V690",   # HomeView 27.3.1
+    "26C91",    # macOS 27.3.1
     # betas
     "24D5036h", # iOS 27.3
     "24K5531f", # tvOS 27.3

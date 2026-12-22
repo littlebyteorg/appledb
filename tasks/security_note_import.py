@@ -15,6 +15,7 @@ from sort_os_files import sort_os_file
 session = requests.session()
 
 supported_product_list = [
+    'HomePod Software',
     'HomeView Software',
     'iOS',
     'iPadOS',
@@ -31,7 +32,12 @@ software_list = [
     'Xcode'
 ]
 
+override_product_name_list = {
+    'HomePod Software': 'audioOS'
+}
+
 build_prefix_offset = {
+    'HomePod Software': 4,
     'HomeView Software': 4,
     'iOS': 4,
     'iPadOS': 4,
@@ -43,6 +49,7 @@ build_prefix_offset = {
 }
 
 build_prefix_offset_26 = {
+    'HomePod Software': 3,
     'HomeView Software': 3,
     'iOS': 3,
     'iPadOS': 3,
@@ -101,7 +108,7 @@ for row in rows:
     if break_loop: break
 
 for product, product_link_map in found_links.items():
-    product_subfolder = product
+    product_subfolder = override_product_name_list.get(product, product)
     if product in software_list:
         product_subfolder = f"Software/{product}"
 
