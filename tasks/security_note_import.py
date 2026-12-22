@@ -89,6 +89,7 @@ for row in rows:
     link_element = link_element[0]
     link = f"https://support.apple.com/{link_element.attrib.get("href").split("/")[-1]}"
     impacted_versions = link_element.text
+    if impacted_versions.startswith('Background Security Improvements'): continue
 
     for impacted_version in impacted_versions.split(' and '):
         impacted_version_split = impacted_version.replace(' for Windows', '').split(' ')
@@ -129,5 +130,6 @@ for product, product_link_map in found_links.items():
             if build_data['version'].removesuffix('.0') != version: continue
             # Explicit True check for preinstalled to prevent arrays from causing a skip
             if build_data.get('internal', False) or build_data.get('preinstalledOS', False) is True or build_data.get('preinstalled', False) is True: continue
+            if build_data.get('securityNotes'): continue
             build_data['securityNotes'] = link
             json.dump(sort_os_file(None, build_data), build_path.open("w", encoding="utf-8", newline="\n"), indent=4, ensure_ascii=False)
