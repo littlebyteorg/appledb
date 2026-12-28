@@ -33,6 +33,9 @@ asset_types = {
     'AirTags': {
         'A2937': ['com.apple.MobileAsset.UARP.A2937'],
     },
+    'Power': {
+        'A3277': ['com.apple.MobileAsset.UARP.A3277'],
+    },
     'Studio Display': {
         'A2525': ['com.apple.MobileAsset.DarwinAccessoryUpdate.A2525'],
         'A3348': ['com.apple.MobileAsset.DarwinAccessoryUpdate.A3348'],
@@ -43,15 +46,17 @@ asset_types = {
 os_str_map = {
     'AirPods': 'Bluetooth Headset Firmware',
     'AirTags': '<Model> Firmware',
+    'Power': '<Model> Firmware',
     'Studio Display': 'Studio Display Firmware',
 }
 
 os_subfolder_map = {
-    'A2937 Firmware': 'Durian Firmware'
+    'A2937 Firmware': 'Durian Firmware',
+    'A3277 Firmware': 'Power Firmware'
 }
 
 release_notes_map = {
-    # 'AirPods': 'https://support.apple.com/106340',
+    'AirPods': 'https://support.apple.com/106340',
     'AirTags': 'https://support.apple.com/102183'
 }
 
@@ -69,7 +74,6 @@ device_map = {
     'A2937': [
         'afw2,4'
     ],
-
     'A3048': [
         "AirPodsPro1,2-usbc-left",
         "AirPodsPro1,2-usbc-right"
@@ -88,6 +92,9 @@ device_map = {
     ],
     'A3122': [
         'AirPodsPro1,3-case'
+    ],
+    'A3277': [
+        'chg1,2'
     ],
     'A3348': [
         'AppleDisplay18,1'
@@ -112,12 +119,14 @@ os_audience_map = {
     'AirPods': ['0c88076f-c292-4dad-95e7-304db9d29d34', '02d8e57e-dd1c-4090-aa50-b4ed2aef0062'],
     'AirPods beta': ['174c5baa-4dbf-4bae-9b71-55637b17dad2', '8d1900d3-8b34-4707-893e-a6151c04ee05', '34cae0d5-b7a1-4329-b6d3-499ca9bb76b3', '08ac4119-1b4b-4859-a048-500d84351fed'],
     'AirTags': ['0c88076f-c292-4dad-95e7-304db9d29d34'],
+    'Power': ['0c88076f-c292-4dad-95e7-304db9d29d34', '02d8e57e-dd1c-4090-aa50-b4ed2aef0062', 'fe4c7f1c-f44c-4c00-b3df-eef225a1ac9d'],
     'Studio Display': ['02d8e57e-dd1c-4090-aa50-b4ed2aef0062']
 }
 
 found_builds = {
     'AirPods': set(),
     'AirTags': set(),
+    'Power': set(),
     'Studio Display': set(),
 }
 
@@ -135,9 +144,9 @@ def call_pallas(audience, asset_name, model, is_beta):
     os_str = os_str_map[asset_type].replace("<Model>", model)
     for asset in asset_plist['Assets']:
         version = None
-        if os_str == 'A2937 Firmware':
+        if os_str in ['A2937 Firmware', 'A3277 Firmware']:
             version = f"{asset['FirmwareVersionMajor']}.{asset['FirmwareVersionMinor']}.{asset['FirmwareVersionBuild']}"
-            file_path = f"osFiles/{os_subfolder_map.get(os_str, os_str)}/{asset['FirmwareVersionMajor']}x/{version}.json"
+            file_path = f"osFiles/{os_subfolder_map.get(os_str, os_str)}/{str(asset['FirmwareVersionMajor'])[0]}x/{version}.json"
         else:
             kern_version = re.search(r"\d+(?=[a-zA-Z])", asset['Build']).group()
             if os_str == 'Studio Display Firmware':
@@ -151,7 +160,7 @@ def call_pallas(audience, asset_name, model, is_beta):
             with remotezip.RemoteZip(f"{asset['__BaseURL']}{asset['__RelativePath']}") as file:
                 manifest_paths = [f for f in file.namelist() if f.endswith("BuildManifest.plist")]
                 buildtrain = asset.get('TrainName')
-                if manifest_paths and os_str != 'A2937 Firmware':
+                if manifest_paths and os_str not in ['A2937 Firmware', 'A3277 Firmware']:
                     build_manifest = plistlib.loads(file.read(manifest_paths[0]))
                     version = build_manifest['ProductVersion']
                 base_contents = {
@@ -161,7 +170,7 @@ def call_pallas(audience, asset_name, model, is_beta):
                     "released": release_date,
                     "deviceMap": []
                 }
-                if os_str == 'A2937 Firmware':
+                if os_str in ['A2937 Firmware', 'A3277 Firmware']:
                     del base_contents['build']
                 elif buildtrain:
                     base_contents['buildTrain'] = buildtrain
