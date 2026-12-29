@@ -102,7 +102,7 @@ class ProcessFileThread(threading.Thread):
                             )
                         else:
                             if hostname in needs_cache_bust:
-                                suffix = f'?cachebust{random.randint(100, 1000)}'
+                                suffix = f'?{"".join(random.choices(string.ascii_letters, k=5))}cachebust{random.randint(100, 1000)}'
                             else:
                                 suffix = ''
                             resp = self.session.head(

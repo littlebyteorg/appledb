@@ -22,7 +22,7 @@ parser.add_argument('-f', '--force', action='store_true')
 parser.add_argument('-c', '--catalog', default='14')
 args = parser.parse_args()
 
-result = requests.get(f"https://developer.apple.com/safari/resources/?{random.choices(string.ascii_letters, k=5)}cbust{random.randint(100, 1000)}", timeout=30)
+result = requests.get(f"https://developer.apple.com/safari/resources/?{"".join(random.choices(string.ascii_letters, k=5))}cbust{random.randint(100, 1000)}", timeout=30)
 result.raise_for_status()
 element = lxml.html.fromstring(result.text)
 
@@ -86,7 +86,7 @@ os_version_override_map = {
 
 for mac_version in mac_versions:
     catalog_version = args.catalog or catalog_overrides.get(mac_version, mac_version)
-    raw_sucatalog = requests.get(f'https://swscan.apple.com/content/catalogs/others/index-{catalog_version}-1.sucatalog?{random.choices(string.ascii_letters, k=5)}cachebust{random.randint(100, 1000)}', timeout=30)
+    raw_sucatalog = requests.get(f'https://swscan.apple.com/content/catalogs/others/index-{catalog_version}-1.sucatalog?{"".join(random.choices(string.ascii_letters, k=5))}cachebust{random.randint(100, 1000)}', timeout=30)
     raw_sucatalog.raise_for_status()
 
     plist = plistlib.loads(raw_sucatalog.content).get('Products', {})

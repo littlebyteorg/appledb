@@ -257,7 +257,7 @@ device_map = {
 
 def call_mesu(url):
     files = set()
-    asset_response = SESSION.get(f"{url}?{random.choices(string.ascii_letters, k=10)}cachebust{random.randint(100, 1000)}")
+    asset_response = SESSION.get(f"{url}?{"".join(random.choices(string.ascii_letters, k=5))}cachebust{random.randint(100, 1000)}")
     try:
         asset_response.raise_for_status()
     except requests.HTTPError as ex:
