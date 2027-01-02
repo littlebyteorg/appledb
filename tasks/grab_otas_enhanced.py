@@ -80,6 +80,8 @@ ignore_result_builds = {
 legacy_versions = {
     'iOS': [15, 16, 18],
     'iPadOS': [15, 16, 17, 18, 26],
+    'tvOS': [26],
+    'watchOS': [26],
 }
 
 asset_audiences_overrides = {
